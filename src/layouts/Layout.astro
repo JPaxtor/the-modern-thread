@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+
+export interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif; /* Puedes reemplazar Poppins con la fuente que elijas */
+        background-color: #fdfbf8; /* Color Principal (Fondo Blanco Crema Suave) */
+        color: #333333; /* Color Neutro (Texto Gris Carbón Oscuro) */
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <slot />
+  </body>
+</html>
